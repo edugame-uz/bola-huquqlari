@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bola huquqlari viktorinasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6F6FF;--g1:#FFF1B0;--g2:#B9E4FF;--g3:#FFD0D8;--card:#FFFFFF;--ink:#14275C;--soft:#52648F;--line:#BFD6E6;--main:#1B3A8C;--main-ink:#fff;--gold:#F2B632;--ok:#12865A;--okbg:#D8F3E5;--bad:#C93A34;--badbg:#FBE0DE;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1533;--g1:#3A3210;--g2:#12306A;--g3:#3F1B2E;--card:#16254F;--ink:#EAF0FF;--soft:#A4B6E3;--line:#2B3F7A;--main:#F2B632;--main-ink:#14275C;--ok:#5FD39B;--okbg:#10382C;--bad:#FF7B73;--badbg:#411B1E}}
+:root[data-theme="dark"]{--bg:#0B1533;--g1:#3A3210;--g2:#12306A;--g3:#3F1B2E;--card:#16254F;--ink:#EAF0FF;--soft:#A4B6E3;--line:#2B3F7A;--main:#F2B632;--main-ink:#14275C;--ok:#5FD39B;--okbg:#10382C;--bad:#FF7B73;--badbg:#411B1E}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;line-height:1.45;min-height:100vh;background:radial-gradient(circle at 12% 8%,var(--g1) 0,transparent 42%),radial-gradient(circle at 92% 22%,var(--g2) 0,transparent 48%),radial-gradient(circle at 60% 98%,var(--g3) 0,transparent 46%),var(--bg);background-attachment:fixed}
+.fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl span{position:absolute;font-size:2.2rem;opacity:.28}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px}
+#snd{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;font-size:1.3rem;background:var(--card);border:2px solid var(--line);border-radius:50%;width:44px;height:44px;cursor:pointer}
+h1{font-size:2.1rem;line-height:1.1;font-weight:900;margin:8px 0 12px}
+h2{font-size:1.3rem;line-height:1.3;font-weight:900;margin:0 0 16px}
+p{margin:0 0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin:0 52px 10px 0}
+.hearts{font-size:1.3rem;letter-spacing:2px}
+.track{display:flex;gap:3px;margin-bottom:10px}
+.track i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.track i.done{background:var(--ok)}.track i.miss{background:var(--bad)}.track i.now{background:var(--gold)}
+.tm{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.tm i{display:block;height:100%;width:100%;background:var(--ok);border-radius:6px}
+.tm.low i{background:var(--bad)}
+.era{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:700;color:var(--soft);font-size:.9rem;margin-bottom:10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.q h2{margin:0}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;min-height:52px}
+.opt:focus-visible,.btn:focus-visible,#snd:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.btn{display:block;width:100%;font:inherit;font-weight:900;font-size:1.1rem;background:var(--main);color:var(--main-ink);border:0;border-radius:14px;padding:15px;cursor:pointer;margin-top:6px}
+.fb{border-radius:14px;padding:12px 14px;margin:4px 0 8px;font-weight:900;border:2px solid}
+.fb.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.fb span{display:block;color:var(--ink);font-weight:500;margin-top:4px}
+.fb span b{font-weight:900}
+.big{font-size:4.2rem;line-height:1;margin:6px 0}
+.stat{display:flex;gap:10px;margin:14px 0}
+.stat div{flex:1;background:var(--bg);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.5rem;font-weight:900}
+.stat small{color:var(--soft);font-weight:700}
+.tag{display:inline-block;font-weight:900;border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.tag.w{background:var(--okbg);color:var(--ok)}.tag.l{background:var(--badbg);color:var(--bad)}
+.rules{padding-left:20px;margin:0 0 16px}
+@media (prefers-reduced-motion:no-preference){
+.pop{animation:pop .3s ease}@keyframes pop{from{transform:scale(.96);opacity:.6}to{transform:none;opacity:1}}
+.fl span{animation:dr 14s ease-in-out infinite alternate}@keyframes dr{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-26px) rotate(8deg)}}
+.big{animation:bn 1.4s ease-in-out infinite alternate}@keyframes bn{from{transform:translateY(0)}to{transform:translateY(-8px)}}}
+body{padding-bottom:96px}
+.kids{position:fixed;left:0;right:0;bottom:-16px;z-index:0;display:flex;justify-content:space-around;pointer-events:none;padding:0 4px}
+.kids svg{width:58px;height:auto}
+.scene{position:relative;display:flex;justify-content:center;gap:2px;margin:6px 0 4px}
+.scene svg{max-width:23%;height:auto}
+.scene.big3 svg{max-width:28%}
+.prize{font-size:4.6rem;line-height:1;text-align:center;margin-top:2px}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;margin:8px 0 12px;text-align:center}
+@media (prefers-reduced-motion:no-preference){.prize{animation:bn 1s ease-in-out infinite alternate}}
+</style>
+</head>
+<body>
+<div class="fl" aria-hidden="true"><span style="left:6%;top:12%">⚖️</span><span style="left:80%;top:8%;animation-delay:-3s">📚</span><span style="left:18%;top:62%;animation-delay:-6s">🧒</span><span style="left:84%;top:52%;animation-delay:-2s">🌍</span><span style="left:46%;top:88%;animation-delay:-8s">❤️</span><span style="left:70%;top:80%;animation-delay:-5s">🕊️</span><span style="left:4%;top:90%;animation-delay:-9s">⭐</span></div>
+<div class="kids" id="kids" aria-hidden="true"></div>
+<button id="snd" aria-label="Musiqa">🔊</button>
+<div id="app"></div>
+<script>
+const LIVES=3,TIME=20;
+const Q=[
+{e:"Asosiy tushuncha",q:"Xalqaro huquqda necha yoshga yetmagan inson bola deb hisoblanadi?",a:"18 yoshga",w:["14 yoshga","16 yoshga","21 yoshga"],x:"Xalqaro huquqda 18 yoshga yetmaganlarning barchasi bola deb tan olingan."},
+{e:"Xalqaro hujjatlar",q:"1924-yil 26-sentabrda Jeneva bola huquqlari deklaratsiyasini qaysi tashkilot qabul qilgan?",a:"Millatlar Ligasi",w:["BMT","NATO","Olimpiya qoʻmitasi"],x:"Millatlar Ligasi BMTdan oldingi tashkilot boʻlgan."},
+{e:"Xalqaro hujjatlar",q:"1979-yil qanday nom bilan eʼlon qilingan?",a:"Xalqaro bola yili",w:["Xalqaro sport yili","Xalqaro tinchlik yili","Xalqaro ilm yili"],x:"Bu 1959-yil 20-noyabrda qabul qilingan Bola huquqlari deklaratsiyasining 20 yilligiga bagʻishlangan."},
+{e:"Konvensiya",q:"BMTning Bola huquqlari toʻgʻrisidagi Konvensiyasi qaysi yilda qabul qilingan?",a:"1989-yil 20-noyabr",w:["1924-yil 26-sentabr","1948-yil 10-dekabr","1959-yil 20-noyabr"],x:"Konvensiya 1989-yil 20-noyabrda qabul qilingan va 1990-yil 2-sentabrdan kuchga kirgan."},
+{e:"Konvensiya",q:"Bola huquqlari toʻgʻrisidagi Konvensiya nechta moddadan iborat?",a:"54 ta",w:["10 ta","32 ta","100 ta"],x:"Konvensiya muqaddima, 3 qism va 54 ta moddadan iborat."},
+{e:"Konvensiya",q:"Oʻzbekiston Bola huquqlari Konvensiyasini qaysi yilda imzolagan?",a:"1992-yil 9-dekabr",w:["1989-yil 20-noyabr","1959-yil 20-noyabr","2008-yil 8-yanvar"],x:"Oʻzbekiston Konvensiyani 1992-yil 9-dekabrda imzolagan. Hozir 200 dan ortiq davlat uni imzolagan."},
+{e:"Konvensiya",q:"Konvensiyaning 2-moddasiga koʻra bola huquqlari qaysi bolalarga taʼminlanadi?",a:"Istisnosiz barcha bolalarga",w:["Faqat oʻgʻil bolalarga","Faqat shaharda yashovchilarga","Faqat aʼlochi oʻquvchilarga"],x:"Bu — kamsitilmaslik huquqi: millati, jinsi yoki yashash joyidan qatʼi nazar, hamma bola teng."},
+{e:"Konvensiya",q:"Konvensiyaning 12-moddasiga koʻra, bolaga tegishli qarorlarda bolaning nimasi inobatga olinadi?",a:"Uning fikri eshitilishi",w:["Faqat xohish-istagi","Faqat sinfdagi bahosi","Hech narsasi"],x:"12-modda bolaning manfaatlariga daxldor har qanday qarorni eshitish huquqini beradi."},
+{e:"Oʻzbekiston qonuni",q:"“Bola huquqlarining kafolatlari toʻgʻrisida”gi Qonun nechta moddadan iborat?",a:"32 ta",w:["54 ta","10 ta","100 ta"],x:"Qonun 4 bob, 32 moddadan iborat."},
+{e:"Oʻzbekiston qonuni",q:"“Bola huquqlarining kafolatlari toʻgʻrisida”gi Qonun qaysi yilda kuchga kirgan?",a:"2008-yil 8-yanvar",w:["1992-yil 9-dekabr","1989-yil 20-noyabr","2024-yil 14-noyabr"],x:"Qonun 2008-yil 8-yanvarda kuchga kirgan."},
+{e:"Oʻzbekiston qonuni",q:"Qonunning 8-moddasi bolaning qaysi huquqini belgilaydi?",a:"Yashash huquqini",w:["Mehnat qilish huquqini","Axborot olish huquqini","Dam olish huquqini"],x:"8-modda yashash huquqi haqida. II bob (7–23-moddalar) bolaning asosiy kafolatlarini belgilaydi."},
+{e:"Oʻzbekiston qonuni",q:"Qonunning 21-moddasi bolaning qaysi huquqini kafolatlaydi?",a:"Dam olish va boʻsh vaqtga huquqni",w:["Mehnat qilish huquqini","Sudga murojaat qilish huquqini","Mulk egasi boʻlish huquqini"],x:"Demak, bolaning dam olishga haqqi bor. Mehnat qilish huquqi esa 20-moddada berilgan."},
+{e:"Oʻzbekiston qonuni",q:"Qonunning 23-moddasiga koʻra har bir bola nimaga ega?",a:"Bilim olish huquqiga",w:["Haydovchilik guvohnomasiga","Ovoz berish huquqiga","Yuqori maosh olish huquqiga"],x:"Har bir bola bilim olish huquqiga ega. Sogʻligʻini saqlash huquqi esa 22-moddada."},
+{e:"Himoyaga muhtoj bolalar",q:"Nogironligi bor bolalar davlat sogʻliqni saqlash muassasalarida qanday yordam olish huquqiga ega?",a:"Bepul tibbiy-ijtimoiy yordam",w:["Faqat pullik yordam","Hech qanday yordam olmaydi","Faqat chet elda davolanish"],x:"Ular uyida parvarish qilinish huquqiga ham ega."},
+{e:"Yangi qonun",q:"“Bolalarni zoʻravonlikning barcha shakllaridan himoya qilish toʻgʻrisida”gi Qonun nechta moddadan iborat?",a:"51 ta",w:["5 ta","20 ta","200 ta"],x:"Bu qonun 2024-yil 14-noyabrda qabul qilingan."}
+];
+const WIN=[["Bola huquqlari boʻyicha Bosh Ekspert!","Hatto Konvensiyaning oʻzi sizdan dars olmoqchi 😎"],["Deyarli ekspert!","Yana bir oz oʻqisangiz, BMTdan taklifnoma keladi 📬"],["Yaxshi, lekin chala!","Slaydlarni choy ustida yana bir koʻzdan kechiring ☕"],["Omadingiz kelibdi!","Javoblarni yaxshi topdingiz, endi mavzuni qayta oʻqib chiqing 📖"]];
+const LOSE=["Biz sizga ishongan edik... 💔","Hatto bitta “rahmat” ham demadingiz... 🥺","Biz kutib turamiz, qaytib kelasiz-a? 🥹"];
+const PR=[["🏆","oltin kubok"],["🥇","oltin medal"],["🎁","sovgʻa"],["⭐","yulduzcha"]];
+const app=document.getElementById('app'),snd=document.getElementById('snd');
+let S,AC,musicOn=true,mT,step=0,tI,left=TIME;
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]);
+const M=[659,659,784,659,523,659,784,0,880,784,698,659,587,0,523,0,659,659,784,659,523,659,1047,0,880,784,698,587,523,0,0,0],BS=[131,175,131,196];
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=='suspended')AC.resume();return AC}
+function tone(f,t,d,ty,g){if(!AC)return;const o=AC.createOscillator(),v=AC.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+d)}
+function music(){clearInterval(mT);if(!musicOn||!ac())return;mT=setInterval(()=>{const t=AC.currentTime,f=M[step%M.length],b=BS[Math.floor(step/8)%4];if(f){tone(f,t,.32,'sine',.07);tone(f*2,t,.12,'sine',.02)}if(step%4==0)tone(b,t,.4,'triangle',.08);if(step%8==4)tone(b*2,t,.2,'triangle',.04);step++},230)}
+function sting(w){clearInterval(mT);if(!musicOn||!ac())return;const t=AC.currentTime;if(w){[523,659,784,1047,784,1047].forEach((f,i)=>{tone(f,t+i*.14,.3,'triangle',.07);tone(f*2,t+i*.14,.2,'sine',.02)})}else{[392,370,349,294].forEach((f,i)=>tone(f,t+i*.35,.6,'triangle',.07))}}
+function sfx(ok){if(!musicOn||!ac())return;const t=AC.currentTime;if(ok){tone(659,t,.18,'square',.05);tone(880,t+.12,.3,'square',.05)}else{tone(180,t,.35,'sawtooth',.05);tone(130,t+.15,.4,'sawtooth',.05)}}
+snd.onclick=()=>{musicOn=!musicOn;snd.textContent=musicOn?'🔊':'🔇';if(musicOn)music();else clearInterval(mT)};
+function kid(c,h,m,up){const sad=m=='sad';const mo=sad?'<path d="M32 47Q40 40 48 47" fill="none" stroke="#7A3B2E" stroke-width="2.4" stroke-linecap="round"/><path d="M27 28L36 31M53 28L44 31" stroke="#5A3A2A" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="31" cy="44" rx="2.4" ry="4" fill="#5BB8F5"/>':'<path d="M31 41Q40 52 49 41Z" fill="#fff" stroke="#7A3B2E" stroke-width="2" stroke-linejoin="round"/><circle cx="26" cy="40" r="4" fill="#FF9FA8" opacity=".6"/><circle cx="54" cy="40" r="4" fill="#FF9FA8" opacity=".6"/>';
+const ar=up?'M24 62L9 42M56 62L71 42':'M24 62L15 84M56 62L65 84';
+return `<svg viewBox="0 0 80 110" aria-hidden="true"><rect x="26" y="88" width="10" height="18" rx="5" fill="#35457A"/><rect x="44" y="88" width="10" height="18" rx="5" fill="#35457A"/><rect x="22" y="56" width="36" height="36" rx="14" fill="${c}"/><path d="${ar}" stroke="${c}" stroke-width="9" stroke-linecap="round"/><circle cx="40" cy="32" r="22" fill="#FFD3A8"/><path d="M18 30Q20 8 40 9Q60 8 62 30Q50 18 40 20Q30 18 18 30Z" fill="${h}"/><circle cx="32" cy="34" r="2.6" fill="#222"/><circle cx="48" cy="34" r="2.6" fill="#222"/>${mo}</svg>`}
+const KC=[['#F2B632','#5A3A2A'],['#E4572E','#222'],['#2BA5A5','#8A4B1F'],['#7B5CD6','#222'],['#3FA34D','#5A3A2A']];
+const row=(n,m,up)=>KC.slice(0,n).map(k=>kid(k[0],k[1],m,up)).join('');
+function setKids(m){document.getElementById('kids').innerHTML=row(5,m,0)}
+function start(){setKids('happy');S={i:0,score:0,lives:LIVES,streak:0,right:0,res:[],order:shuf(Q)};music();question()}
+function bar(){let t='';for(let k=0;k<Q.length;k++)t+=`<i class="${S.res[k]==1?'done':S.res[k]==0?'miss':k==S.i?'now':''}"></i>`;
+return `<div class="top"><span>Ball: ${S.score}</span><span id="sec">${TIME}s</span><span class="hearts" aria-label="Jonlar: ${S.lives}">${'❤️'.repeat(S.lives)}${'🖤'.repeat(LIVES-S.lives)}</span></div><div class="track">${t}</div>`}
+function home(){app.innerHTML=`<div class="pop"><div class="scene">${row(4,"happy",1)}</div><h1>Bola huquqlari viktorinasi</h1>
+<p>Bola huquqlarini himoya qilish boʻyicha davlat siyosati mavzusida bilimingizni sinab koʻring.</p>
+<div class="card"><ul class="rules"><li>${Q.length} ta savol, har biriga ${TIME} soniya</li><li>Sizda ${LIVES} ta jon bor: xato yoki kechikish bitta jonni oladi</li><li>Tez va ketma-ket toʻgʻri javob koʻproq ball beradi</li><li>Oʻng yuqoridagi tugma musiqani oʻchiradi</li></ul>
+<button class="btn" id="go">Boshlash</button></div></div>`;document.getElementById('go').onclick=start}
+function question(){const q=S.order[S.i],opts=shuf([q.a,...q.w]);
+app.innerHTML=`<div class="pop">${bar()}<div class="tm" id="tm"><i id="tb"></i></div><span class="era">${q.e} • ${S.i+1}/${Q.length}</span><div class="q"><h2>${q.q}</h2></div><div id="o">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div><div id="f"></div></div>`;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>resolve(b.textContent,b));
+left=TIME;clearInterval(tI);tI=setInterval(()=>{left-=.1;const tb=document.getElementById('tb');if(!tb)return;tb.style.width=Math.max(0,left/TIME*100)+'%';document.getElementById('sec').textContent=Math.ceil(Math.max(0,left))+'s';if(left<=5)document.getElementById('tm').classList.add('low');if(left<=0)resolve(null,null)},100)}
+function resolve(ans,b){clearInterval(tI);const q=S.order[S.i];
+document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent==q.a)x.classList.add('ok')});
+if(ans==q.a){S.streak++;S.right++;const g=10+Math.round(left/4)+(S.streak>1?5*(S.streak-1):0);S.score+=g;S.res[S.i]=1;sfx(1);
+fb('ok',`Toʻgʻri! +${g} ball${S.streak>1?' 🔥 '+S.streak+' ta ketma-ket':''}`,q.x)}
+else{if(b)b.classList.add('bad');S.streak=0;S.lives--;S.res[S.i]=0;sfx(0);fb('bad',ans===null?'⏰ Vaqt tugadi!':'Xato.',`Toʻgʻri javob: <b>${q.a}</b>. ${q.x}`)}}
+function fb(c,t,x){const last=S.i==Q.length-1||S.lives==0;
+document.getElementById('f').innerHTML=`<div class="fb ${c}">${t}<span>${c=='ok'?'<b>Bilib oling:</b> ':''}${x}</span></div><button class="btn" id="nx">${last?'Natijani koʻrish':'Keyingi savol'}</button>`;
+const n=document.getElementById('nx');n.onclick=()=>{if(last)end();else{S.i++;question()}};n.scrollIntoView({block:'nearest'});n.focus({preventScroll:true})}
+function end(){clearInterval(tI);const won=S.lives>0,r=S.right;let ti,tx,sc,bt;
+if(won){const k=r==Q.length?0:r>=12?1:r>=8?2:3;[ti,tx]=WIN[k];setKids('happy');sting(1);
+sc=`<div class="prize" aria-hidden="true">${PR[k][0]}</div><div class="scene big3">${row(3,'happy',1)}</div><div class="bubble">🎉 Bolalar sizga <b>${PR[k][1]}</b> topshirishdi: “Rahmat, huquqlarimizni bilganingiz uchun!”</div>`;bt='Qayta oʻynash'}
+else{ti='Bolalar xafa boʻldi';tx=LOSE[Math.floor(Math.random()*LOSE.length)];setKids('sad');sting(0);
+sc=`<div class="prize" aria-hidden="true">😢</div><div class="scene big3">${row(3,'sad',0)}</div><div class="bubble">“Siz bizning huquqlarimizga qiziqmas ekansiz...”</div>`;bt='Bolalarni xursand qilish (qayta oʻynash)'}
+app.innerHTML=`<div class="pop"><span class="tag ${won?'w':'l'}">${won?'Yutdingiz!':'Yutqazdingiz'}</span><h1>${ti}</h1><p>${tx}</p>${sc}
+<div class="card"><div class="stat"><div><b>${S.score}</b><small>ball</small></div><div><b>${r}/${Q.length}</b><small>toʻgʻri javob</small></div></div>
+<button class="btn" id="again">${bt}</button></div></div>`;document.getElementById('again').onclick=start}
+setKids('happy');home();
+</script>
+</body>
+</html>
